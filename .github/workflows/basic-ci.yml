@@ -42,7 +42,7 @@ jobs:
 
       - name: Build Spring Boot application without test execution
         working-directory: invoice-service
-        run: ./mvnw -B -Dmaven.test.skip=true clean package
+        run: bash ./mvnw -B -Dmaven.test.skip=true clean package
 
       - name: Scan dependencies with Trivy
         uses: aquasecurity/trivy-action@v0.33.1
