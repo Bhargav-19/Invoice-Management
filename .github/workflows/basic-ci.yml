@@ -1,0 +1,63 @@
+name: Basic CI
+
+on:
+  push:
+    branches: 
+    - main
+    - master
+    - 'feature/**'
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: basic-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Build and security checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan repository for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: invoice-service/pom.xml
+
+      - name: Build Spring Boot application without test execution
+        working-directory: invoice-service
+        run: ./mvnw -B -Dmaven.test.skip=true clean package
+
+      - name: Scan dependencies with Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: fs
+          scan-ref: invoice-service
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: invoice-service
+          path: invoice-service/target/*.jar
+          if-no-files-found: error
