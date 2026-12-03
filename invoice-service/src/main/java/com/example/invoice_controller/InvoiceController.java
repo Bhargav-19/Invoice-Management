@@ -39,9 +39,10 @@ public class InvoiceController {
 		InvoiceResponseDTO response =
 				invoiceservice.createInvoice(invoice);
 		
-		logger.info("Received request to create invoice");
-
-        logger.debug("Invoice creation API execution started");
+		logger.atInfo()
+				.addKeyValue("eventName", "invoice_created")
+				.addKeyValue("outcome", "success")
+				.log("Invoice created");
 		return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
@@ -51,6 +52,11 @@ public class InvoiceController {
 	public ResponseEntity<List<InvoiceResponseDTO>> getByPOandSid(@RequestParam Long poId,@RequestParam Long supplierId ){
 		
 		List<InvoiceResponseDTO> res= invoiceservice.getByPoandSid(poId,supplierId);
+
+		logger.atInfo()
+				.addKeyValue("eventName", "invoices_searched")
+				.addKeyValue("resultCount", res.size())
+				.log("Invoices retrieved");
 		
 		return ResponseEntity
                 .status(HttpStatus.OK)
@@ -60,6 +66,11 @@ public class InvoiceController {
 	@GetMapping("/{invoiceId}")
 	public ResponseEntity<InvoiceResponseDTO> getByInvoiceId(@PathVariable Long invoiceId) {
 		InvoiceResponseDTO response = invoiceservice.getByInvoiceId(invoiceId);
+
+		logger.atInfo()
+				.addKeyValue("eventName", "invoice_retrieved")
+				.addKeyValue("invoiceId", invoiceId)
+				.log("Invoice retrieved");
 
 		return ResponseEntity
 				.status(HttpStatus.OK)

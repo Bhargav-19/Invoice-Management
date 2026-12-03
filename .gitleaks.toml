@@ -1,0 +1,12 @@
+title = "Invoice Management secret detection"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "spring-datasource-password"
+description = "Spring datasource passwords must not be hardcoded"
+path = '''(?i)\.properties$'''
+regex = '''(?i)spring\.datasource\.password\s*[:=]\s*["']?(?:[^$'"#\s][^#\s]*|\$[^'{#\s][^#\s]*|\$\{[^}]+:[^}]+\})'''
+secretGroup = 0
+entropy = 0
