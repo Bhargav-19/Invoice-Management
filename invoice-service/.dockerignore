@@ -1,0 +1,8 @@
+.git
+.gitignore
+.project
+.classpath
+.settings/
+target/
+logs/
+*.log

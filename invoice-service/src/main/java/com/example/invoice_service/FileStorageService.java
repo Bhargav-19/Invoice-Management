@@ -66,7 +66,7 @@ public class FileStorageService {
         String validatedFilename = validateFilename(filename);
         validateFile(file);
 
-        String s3Key = "invoice-files/" + validatedFilename;
+        String s3Key = "invoice-files/" + UUID.randomUUID();
         String contentType = resolveContentType(file);
         uploadToS3(file, s3Key, contentType);
 
