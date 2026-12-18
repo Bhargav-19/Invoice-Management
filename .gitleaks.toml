@@ -7,6 +7,6 @@ useDefault = true
 id = "spring-datasource-password"
 description = "Spring datasource passwords must not be hardcoded"
 path = '''(?i)\.properties$'''
-regex = '''(?i)spring\.datasource\.password\s*[:=]\s*["']?(?:[^$'"#\s][^#\s]*|\$[^'{#\s][^#\s]*|\$\{[^}]+:[^}]+\})'''
+regex = '''(?i)spring\.datasource\.password[ \t]*[:=][ \t]*["']?(?:[^$'"#\s][^#\s]*|\$[^'{#\s][^#\s]*|\$\{[^}]+:[^}]+\})'''
 secretGroup = 0
 entropy = 0
